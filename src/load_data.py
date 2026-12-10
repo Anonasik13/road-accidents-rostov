@@ -3,10 +3,16 @@
 Источник данных: проект "Если быть точным" (tochno.st),
 исходные данные - ГИБДД ("Карта ДТП").
 """
+"""Чтение данных о ДТП Ростовской области из CSV."""
 import csv
+import os
 from datetime import datetime
 
-DATA_PATH = "data/source.csv"
+# путь считаем от расположения самого файла: скрипт лежит
+# в src/, данные — в data/ рядом, поэтому поднимаемся на уровень вверх
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_PATH = os.path.join(BASE_DIR, "data", "source.csv")
+
 
 
 def load_data(path=DATA_PATH):
